@@ -48,6 +48,7 @@ from flows.utils.fpga_board import (
     FPGA_IPS,
     FPGA_TOP,
     board_params,
+    board_rtl_files,
     ip_dir,
     ip_is_generated,
     ip_xci,
@@ -584,6 +585,7 @@ def vivado_fpga_build(
         target, report, filename="Flist.cva6_fpga", repo_dir=repo_dir
     )
     report.info(f"{len(rtl_files)} RTL file(s) read from Flist.cva6_fpga")
+    rtl_files = board_rtl_files(repo_dir, board, rtl_files)
 
     tcl = _build_tcl(out_dir, repo_dir, target, board, jobs, bootrom_sv, rtl_files)
     script_file = out_dir / "build.tcl"

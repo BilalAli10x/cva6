@@ -39,8 +39,12 @@ but not programmed, and the recipes say so rather than guessing a device
 name that would fail inside Vivado.
 """
 
+from pathlib import Path
 import shutil
 from flows.utils.autocompletion import AlteraBoard, FpgaBoard
+
+# JTAG TAP of `Flist.cva6_fpga`, the one of the boards with JTAG pins
+DEFAULT_JTAG_TAP = "corev_apu/riscv-dbg/src/dmi_jtag_tap.sv"
 
 
 # A parameter record: one attribute per column of the table below
@@ -66,6 +70,13 @@ class BoardParams:
             is dropped from the device tree when it does not
         bootrom_platform: platform macro the bootloader is compiled with
         hw_device: JTAG device programmed by Vivado, None when unknown
+        jtag_tap: riscv-dbg JTAG TAP compiled in, relative to the repository.
+            `dmi_jtag_tap.sv` drives dedicated JTAG pins, `dmi_bscane_tap.sv`
+            reaches the debug module through the FPGA configuration chain
+            (BSCANE2) on boards without them. Both declare the same module,
+            so exactly one of them replaces the one of `Flist.cva6_fpga`
+        extra_rtl: glob patterns of board specific RTL appended to
+            `Flist.cva6_fpga`, relative to the repository
     """
 
     def __init__(
@@ -83,6 +94,8 @@ class BoardParams:
         console_kind="serial",
         bootrom_platform="PLAT_XILINX",
         hw_device=None,
+        jtag_tap=DEFAULT_JTAG_TAP,
+        extra_rtl=(),
     ):
         self.part = part
         self.board_part = board_part
@@ -97,6 +110,8 @@ class BoardParams:
         self.console_kind = console_kind
         self.bootrom_platform = bootrom_platform
         self.hw_device = hw_device
+        self.jtag_tap = jtag_tap
+        self.extra_rtl = extra_rtl
 
 
 _BOARD_PARAMS = {
@@ -300,6 +315,22 @@ def board_params(board):
     a recipe obtains one.
     """
     return _BOARD_PARAMS[FpgaBoard(board)]
+
+
+def board_rtl_files(repo_dir, board, rtl_files):
+    """
+    Return `rtl_files`, read from `Flist.cva6_fpga`, adapted to `board`.
+
+    The JTAG TAP of the filelist is swapped for the one of the board and
+    the board specific RTL is appended, in the sorted order of each glob.
+    """
+    params = board_params(board)
+    default_tap = (repo_dir / DEFAULT_JTAG_TAP).as_posix()
+    board_tap = (repo_dir / params.jtag_tap).as_posix()
+    files = [board_tap if Path(f).as_posix() == default_tap else f for f in rtl_files]
+    for pattern in params.extra_rtl:
+        files += sorted(p.as_posix() for p in repo_dir.glob(pattern))
+    return files
 
 
 # Vivado IP cores instantiated by the FPGA top level. Each name is both the IP
