@@ -188,6 +188,7 @@ TARGETS = [
 #   base_zicbom_h  RVZiCbom and RVH
 #   base_rv64_s    RVS on RV64
 #   base_rv64_h    RVH
+#   base_rv64_zkn  ZKN on RV64
 #   base_rv64_h_pmp  RVH and PMP entries
 #   base_rv64_h_hpm  RVH and PerfCounterEn (the test reads the DTLB miss counter)
 #   base_rv32_hpm  RV32 Zihpm and PerfCounterEn (the test reads the user HPM shadows)
@@ -229,6 +230,7 @@ TESTLISTS = {
         "base_zicbom",
         "dcache_wt",
         "base_le",
+        "base_rv64_zkn",
     ],
     "fpga_linux_cv32a6": [
         "base_rv32_p",
@@ -375,6 +377,7 @@ TESTLISTS = {
         "base_le",
         "base_zicbom",
         "dcache_wb",
+        "base_rv64_zkn",
     ],
     "summit_titlis": [
         "base_rv32_p",
@@ -600,6 +603,7 @@ TESTLISTS = {
         "base_le",
         "dcache_ecc",
         "testlist_sdtrig",
+        "base_rv64_zkn",
     ],
     "summit_barredesecrins": [
         "base_rv64_p",
@@ -625,6 +629,7 @@ TESTLISTS = {
         "base_rv64_be_mmu",
         "base_obi",
         "testlist_sdtrig",
+        "base_rv64_zkn",
     ],
 }
 
