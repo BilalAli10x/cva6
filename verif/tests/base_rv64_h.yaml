@@ -24,6 +24,9 @@
 #       BASE read back from stvec or vstvec, plus 4 times the cause.
 #     - lr-guest-page-fault: LR raises a load guest page fault on an invalid
 #       guest physical address (the targets with RVH have RVA).
+#     - hgeip-write-cause: a write to the read-only hgeip is illegal
+#       (cause 2) also from VS-mode and VU-mode, a read there is a virtual
+#       instruction (cause 22).
 # ------------------------------------------------------------------------------
 
 custom_test_config: &custom_test_config
@@ -104,3 +107,8 @@ testlist:
     iterations: 1
     <<: *custom_test_config
     asm_tests: <path_var>/custom/amo/lr_guest_page_fault_rv64.S
+
+  - test: hgeip-write-cause
+    iterations: 1
+    <<: *p_test_config
+    asm_tests: <path_var>/custom/issues/hgeip-write-cause-rv64.S
