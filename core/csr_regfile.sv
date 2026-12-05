@@ -2424,9 +2424,6 @@ CVA6Cfg.NrCommitPorts
             // exception valid
           end else if (ex_i.valid) begin
             dpc_d = {{CVA6Cfg.XLEN - CVA6Cfg.VLEN{1'b0}}, trap_vector_base_o};
-            // return from environment
-          end else if (eret_o) begin
-            dpc_d = {{CVA6Cfg.XLEN - CVA6Cfg.VLEN{1'b0}}, epc_o};
             // consecutive PC
           end else begin
             dpc_d = {
@@ -2577,6 +2574,18 @@ CVA6Cfg.NrCommitPorts
         end
         // actually return from debug mode
         debug_mode_d = 1'b0;
+      end
+    end
+
+    // single step of an xRET: halt at the return address, in the privilege
+    // mode the xRET returns to
+    if (CVA6Cfg.DebugEn) begin
+      if (!debug_mode && dcsr_q.step && commit_ack_i[0] && eret_o) begin
+        dpc_d      = {{CVA6Cfg.XLEN - CVA6Cfg.VLEN{1'b0}}, epc_o};
+        dcsr_d.prv = priv_lvl_d;
+        if (CVA6Cfg.RVH) begin
+          dcsr_d.v = v_d;
+        end
       end
     end
   end
