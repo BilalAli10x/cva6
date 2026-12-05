@@ -187,6 +187,7 @@ TARGETS = [
 #   base_zicbom    RVZiCbom, RVS and RVU
 #   base_zicbom_h  RVZiCbom and RVH
 #   base_rv64_s    RVS on RV64
+#   base_rv64_aes_issue  superscalar RV64 with ZKN
 #   base_rv64_h    RVH
 #   base_rv64_h_pmp  RVH and PMP entries
 #   base_rv64_h_hpm  RVH and PerfCounterEn (the test reads the DTLB miss counter)
@@ -375,6 +376,7 @@ TESTLISTS = {
         "base_le",
         "base_zicbom",
         "dcache_wb",
+        "base_rv64_aes_issue",
     ],
     "summit_titlis": [
         "base_rv32_p",
