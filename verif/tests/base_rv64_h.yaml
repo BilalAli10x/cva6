@@ -29,6 +29,8 @@
 #     - hlv-hsv-reserved: HLV/HLVX/HSV with a reserved rs2 or rd are illegal.
 #     - instr-guest-page-fault-port1: an instruction guest page fault keeps
 #       its cause and mtval2 on the second issue port (SuperscalarEn).
+#     - virtual-instr-csr-no-write: a VS-mode CSR access that raises a
+#       virtual-instruction exception does not write the CSR.
 # ------------------------------------------------------------------------------
 
 custom_test_config: &custom_test_config
@@ -128,3 +130,8 @@ testlist:
     iterations: 1
     <<: *p_test_config
     asm_tests: <path_var>/custom/issues/instr-guest-page-fault-port1-rv64.S
+
+  - test: virtual-instr-csr-no-write
+    iterations: 1
+    <<: *custom_test_config
+    asm_tests: <path_var>/custom/issues/virtual-instr-csr-no-write-rv64.S
