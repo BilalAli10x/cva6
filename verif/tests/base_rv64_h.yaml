@@ -128,3 +128,8 @@ testlist:
     iterations: 1
     <<: *p_test_config
     asm_tests: <path_var>/custom/issues/instr-guest-page-fault-port1-rv64.S
+
+  - test: hstatus-vsbe
+    iterations: 1
+    <<: *custom_test_config
+    asm_tests: <path_var>/custom/issues/hstatus-vsbe-rv64.S
