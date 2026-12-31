@@ -165,6 +165,21 @@ _BOARD_PARAMS = {
         dram_size={32: "0x08000000", 64: "0x20000000"},
         has_ethernet=False,
     ),
+    FpgaBoard.arty_a7_100t: BoardParams(
+        part="xc7a100tcsg324-1",
+        board_part="digilentinc.com:arty-a7-100:part0:1.1",
+        xdc="constraints/arty-a7-100t.xdc",
+        svh="src/arty_a7_100t.svh",
+        cfgmem_interface="SPIx4",
+        cfgmem_size=128,
+        # Clocked like the Nexys Video, with 256 MB of DDR3 for both widths.
+        uart_baudrate=57600,
+        clock_hz=25000000,
+        dram_size={32: "0x10000000", 64: "0x10000000"},
+        has_ethernet=False,
+        # The FTDI only drives the FPGA configuration chain: no JTAG pins.
+        jtag_tap="corev_apu/riscv-dbg/src/dmi_bscane_tap.sv",
+    ),
 }
 
 assert set(_BOARD_PARAMS) == set(FpgaBoard), "missing FPGA board parameters"

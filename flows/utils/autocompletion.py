@@ -63,6 +63,7 @@ class FpgaBoard(str, Enum):
     kc705 = "kc705"
     vc707 = "vc707"
     nexys_video = "nexys_video"
+    arty_a7_100t = "arty_a7_100t"
 
 
 class AlteraBoard(str, Enum):
