@@ -176,9 +176,10 @@ _BOARD_PARAMS = {
         uart_baudrate=57600,
         clock_hz=25000000,
         dram_size={32: "0x10000000", 64: "0x10000000"},
-        has_ethernet=False,
         # The FTDI only drives the FPGA configuration chain: no JTAG pins.
         jtag_tap="corev_apu/riscv-dbg/src/dmi_bscane_tap.sv",
+        # 10/100 MII PHY: framing_top_mii instead of the RGMII framing_top
+        extra_rtl=("corev_apu/fpga/src/arty-ethernet/*.sv",),
     ),
 }
 

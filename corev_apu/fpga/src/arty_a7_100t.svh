@@ -8,3 +8,6 @@
 // Original Author: Bilal Ali - 10xEngineers
 
 `define ARTY_A7_100T
+
+// Block RAMs of the Ethernet buffers (ariane-ethernet/dualmem_widen*.sv)
+`define RAMB16
