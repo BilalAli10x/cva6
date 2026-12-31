@@ -15,9 +15,9 @@ licence: [Vivado prerequisites](../../flows/README.md#vivado-prerequisites).
 | [Genesys 2](https://reference.digilentinc.com/reference/programmable-logic/genesys-2/reference-manual) | Xilinx Kintex-7 | `fpga_linux_cv32a6`, `fpga_linux_cv64a6` | `vivado-fpga-*` |
 | [Agilex 7 Development Kit](https://www.intel.la/content/www/xl/es/products/details/fpga/development-kits/agilex/agf014.html) | Intel/Altera | `fpga_linux_cv64a6` | `quartus-fpga-*` |
 
-`kc705`, `vc707` and `nexys_video` also build with `vivado-fpga-build
---board`, but cannot be programmed by the recipes yet. Pre-built
-bitstreams for the Genesys 2 are attached to the
+`kc705`, `vc707`, `nexys_video` and [`arty_a7_100t`](#arty-a7-100t) also build
+with `vivado-fpga-build --board`, but cannot be programmed by the recipes yet.
+Pre-built bitstreams for the Genesys 2 are attached to the
 [releases](https://github.com/openhwgroup/cva6/releases).
 
 The Genesys 2 design (`ariane_xilinx`, Vivado 2018.2) contains a DDR3
@@ -129,6 +129,34 @@ same.
 the Altera ones (`fpga_linux_cv64a6` sets only `FpgaEn`). Building the
 image needs a Quartus Pro licence. Details:
 [Intel/Altera boards](../../flows/README.md#intelaltera-boards).
+
+## Arty A7-100T
+
+```bash
+./cook.py fpga-bootrom -t fpga_linux_cv32a6 -c gcc-15 --board arty_a7_100t
+./cook.py vivado-fpga-build -t fpga_linux_cv32a6 --board arty_a7_100t
+```
+
+The build needs the [Digilent board files](https://github.com/Digilent/vivado-boards)
+in Vivado, and `--clean-ips all` when the IPs were generated for another
+board. The differences with the Genesys 2:
+
+- 25 MHz core clock, 256 MB of DDR3 and a console at 57600 baud.
+- `BTN0` resets the design. `LD4`-`LD7` and `SW0`-`SW3` are on the GPIO.
+- The SD card SPI is on the Pmod header JC, there is no SD card slot.
+- The instruction trace is left out.
+- Ethernet: the PHY is a 10/100 MII one. `src/arty-ethernet/` replaces the
+  MAC and keeps the register map, so the lowRISC Linux driver works.
+- JTAG: the FT2232 only reaches the configuration chain of the FPGA, so the
+  debug module is behind two BSCANE2 (`dmi_bscane_tap.sv`). In OpenOCD,
+  declare the TAP of the FPGA (`-irlen 6 -expected-id 0x13631093`) and give
+  the registers of the debug module:
+
+```
+riscv set_ir idcode 0x09
+riscv set_ir dtmcs 0x22
+riscv set_ir dmi 0x23
+```
 
 ## A board on another machine
 

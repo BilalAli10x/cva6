@@ -1454,10 +1454,10 @@ of the previous one, so the board can be reprogrammed or the boot
 replayed without rebuilding the bitstream.
 
 **Supported boards:** `genesys2` (default), `kc705`, `vc707`,
-`nexys_video`. Their parameters (part, board part, constraints, flash
-interface, console baudrate) live in `flows/utils/fpga_board.py`.
+`nexys_video`, `arty_a7_100t`. Their parameters (part, board part, constraints,
+flash interface, console baudrate) live in `flows/utils/fpga_board.py`.
 Programming and booting additionally need the JTAG device name of the
-board, which is only known for `genesys2` today: the other three build
+board, which is only known for `genesys2` today: the others build
 but are refused by `vivado-fpga-program`, with the entry to add.
 
 #### Vivado prerequisites
@@ -1475,7 +1475,7 @@ vivado -nojournal -mode batch -source /dev/stdin <<< \
 A device that is absent makes `create_project` fail with
 `ERROR: [Coretcl 2-106] Specified part could not be found`. The Genesys 2
 and the KC705 need `xc7k325t`, the VC707 `xc7vx485t`, the Nexys Video
-`xc7a200t`.
+`xc7a200t`, the Arty A7-100T `xc7a100t`.
 
 **Licence.** Synthesis and implementation are licensed features, and the
 licence must cover the **device** too. What is needed:
@@ -1534,7 +1534,7 @@ Build the zero stage bootloader of the FPGA images
 - `-c, --toolchain [...]` - Toolchain defined in `$CONFIG_DIR/compiler.yml`
 
 **Optional:**
-- `--board [genesys2|kc705|vc707|nexys_video]` - FPGA board (default: `genesys2`)
+- `--board [genesys2|kc705|vc707|nexys_video|arty_a7_100t]` - FPGA board (default: `genesys2`)
 - `--xlen INTEGER` - Register width, 32 or 64 (default: from the ISA of the target)
 
 A software pattern, like `hello-world`: it goes through `sw-compile`, so
@@ -1578,7 +1578,7 @@ Generate the bitstream of the Xilinx FPGA top level (`ariane_xilinx`).
 - `-t, --target TEXT` - CVA6 user configuration
 
 **Optional:**
-- `--board [genesys2|kc705|vc707|nexys_video]` - FPGA board (default: `genesys2`)
+- `--board [genesys2|kc705|vc707|nexys_video|arty_a7_100t]` - FPGA board (default: `genesys2`)
 - `--mcs / --no-mcs` - Also generate the `.mcs` flash image (default: disabled)
 - `--clean / --no-clean` - Clean working directory before (default: clean)
 - `-j, --jobs INTEGER` - Vivado parallel jobs (default: 8)
