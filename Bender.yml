@@ -37,6 +37,10 @@ sources:
         files:
           - config/target/fpga_linux_cv64a6/rtl_cfg_pkg.sv
 
+      - target: fpga_linux_cv64a6_lite
+        files:
+          - config/target/fpga_linux_cv64a6_lite/rtl_cfg_pkg.sv
+
       - target: fpga_linux_cv32a6
         files:
           - config/target/fpga_linux_cv32a6/rtl_cfg_pkg.sv

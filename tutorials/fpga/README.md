@@ -137,6 +137,10 @@ image needs a Quartus Pro licence. Details:
 ./cook.py vivado-fpga-build -t fpga_linux_cv32a6 --board arty_a7_100t
 ```
 
+`fpga_linux_cv64a6` does not fit in this FPGA. The 64-bit target of the board
+is `fpga_linux_cv64a6_lite`, without FPU: Linux has to be built for
+`rv64imac` and `lp64`. It takes 95 % of the LUTs, `fpga_linux_cv32a6` 66 %.
+
 The build needs the [Digilent board files](https://github.com/Digilent/vivado-boards)
 in Vivado, and `--clean-ips all` when the IPs were generated for another
 board. The differences with the Genesys 2:

@@ -77,6 +77,7 @@ does not run it. OpenPiton builds it with its own flow, from
 |---|---|
 | `fpga_linux_cv32a6` | Reference 32-bit configuration to boot Linux on the Genesys 2 board: rv32imac, Sv32, S and U, PMP, FPGA RAMs. |
 | `fpga_linux_cv64a6` | Reference 64-bit configuration to boot Linux on the Genesys 2 board, also built for the Agilex 7 board: rv64gc with B, Sv39, S and U, PMP, CVXIF, FPGA RAMs. |
+| `fpga_linux_cv64a6_lite` | Reduced 64-bit configuration to boot Linux on small FPGAs such as the Arty A7-100T: rv64imac with B, Sv39, S and U, PMP, no FPU, no CVXIF, FPGA RAMs. |
 
 ### Profiles and reference points
 
